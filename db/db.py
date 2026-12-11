@@ -1,7 +1,7 @@
 import sqlite3
 from pathlib import Path
 
-from flask import current_app
+from flask import current_app, g
 
 def init_db():
     Path(current_app.root_path).mkdir(parents=True, exist_ok=True)
