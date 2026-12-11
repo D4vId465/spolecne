@@ -2,6 +2,7 @@ from flask import Flask, render_template, session, redirect, url_for, abort
 from main import main_bp
 from data_uzivatele import uzivatele
 from auth import auth_bp
+from db.db import init_db, close_db
 
 
 def create_app():
@@ -26,6 +27,11 @@ def create_app():
     return app
 
 app = create_app()
+
+@app.cli.command()
+def initdb():
+    init_db()
+    print("Databáze pokeapp je připravena")
 
 if __name__ == "__main__":
     app.run(debug=True)

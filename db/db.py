@@ -13,4 +13,14 @@ def init_db():
     db.executescript(sql)
 
 def get_db():
+    if "db" not in g:
+        cesta_db = Path(current_app.instance_path) / "pokeapp.db"
+        g.db = sqlite3.connect(str(cesta_db))
+        g.db.row_factory = sqlite3.Row
+
     return g.db
+
+def close_db():
+    db = g.pop("db", None)
+    if db is not None:
+        db.close()
